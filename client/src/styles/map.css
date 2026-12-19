@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Maps — Leaflet containers, coloured pins, legend and popups
+   ========================================================================== */
+.map-box { width: 100%; border: 1px solid #d8e3dc; border-radius: 14px; overflow: hidden; z-index: 0; background: #e8f0ea; }
+.map-box--picker { height: 320px; }
+.map-box--large { height: 520px; }
+
+/* Blue "you are here" dot with a soft pulse; the accuracy circle around it is drawn by Leaflet. */
+.cc-me { background: none; border: 0; }
+.cc-me__dot { display: block; width: 18px; height: 18px; margin: 3px; background: #1a73e8; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35); animation: cc-me-pulse 2s ease-out infinite; }
+@keyframes cc-me-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35); }
+  70% { box-shadow: 0 0 0 14px rgba(26, 115, 232, 0), 0 2px 6px rgba(0, 0, 0, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(26, 115, 232, 0), 0 2px 6px rgba(0, 0, 0, 0.35); }
+}
+@media (prefers-reduced-motion: reduce) { .cc-me__dot { animation: none; } }
+.legend-me { display: inline-block; width: 11px; height: 11px; margin-right: 4px; vertical-align: -1px; background: #1a73e8; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #1a73e8; }
+.location-picker__hint { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+/* Teardrop pin; its colour comes from the --pin-color CSS variable set by the app. */
+.cc-pin { background: none; border: 0; }
+.cc-pin__dot { display: block; width: 26px; height: 26px; margin: 1px; background: var(--pin-color, #176b4a); border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.legend__item { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 99px; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.legend__item:hover { border-color: var(--green-2); }
+.legend__item.is-active { border-color: var(--green); background: var(--mint); }
+.legend__swatch { width: 12px; height: 12px; border-radius: 50%; }
+.legend__item strong { color: var(--muted); font-weight: 700; }
+
+.map-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+
+.map-popup { min-width: 190px; font-size: 13px; }
+.map-popup strong { display: block; margin-bottom: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.map-popup .badge { margin-bottom: 6px; }
+.map-popup__meta { margin: 0 0 8px; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .map-box--large { height: 400px; }
+  .map-box--picker { height: 280px; }
+}
